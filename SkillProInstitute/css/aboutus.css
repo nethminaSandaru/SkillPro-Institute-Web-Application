@@ -1,0 +1,213 @@
+/* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #050505;
+  line-height: 1.6;
+}
+
+/* Header Styling */
+header {
+  background-color: rgba(5, 211, 247, 0.5);
+  backdrop-filter: blur(10px);
+  padding: 20px 8%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.5s ease;
+
+  
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  transform: translateY(-5px); /* Moves the text up by 5px */
+  border-radius: 4px;
+   transition: 0.3s ease-in-out;
+}
+.logo:hover{
+    transform: scale(1.1);/* Get The Word Up */
+}
+
+.logo span {
+  color: #3f14eb;
+}
+
+/* Section Layout */
+section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 8% 60px;
+  gap: 40px;
+  flex-wrap: wrap;
+  background-color: rgb(249, 245, 245);
+  margin-bottom: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Alternate layout for every even section */
+section:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+/* Image Styling */
+section img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Content Text */
+section div[class$="content"] {
+  flex: 1 1 400px;
+}
+
+section h1,
+section h3 {
+  font-size: 2.2rem;
+  color: #3f14eb;
+  margin-bottom: 20px;
+}
+
+section p {
+  font-size: 1.2rem;
+  color: #444;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #11b0f0;
+  font-size: 1rem;
+  color: #333;
+  margin-top: 30px;
+  border-top: 1px solid #ccc;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  section {
+    flex-direction: column;
+    text-align: center;
+    padding: 80px 5% 40px;
+  }
+
+  section img {
+    max-width: 100%;
+  }
+
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Navbar styling */
+nav {
+  /* Align nav items horizontally */
+  display: flex;
+  align-items: center;
+}
+
+
+/* Main navbar list */
+.navbar {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  transition: all 0.5s ease;
+  border-bottom: 3px solid transparent;
+  box-shadow: 0 0 18px var(--main-color);
+}
+
+/* Navbar items */
+.navbar > li {
+  position: relative; /* Needed for dropdown positioning */
+}
+
+/* Navbar links */
+.navbar a {
+  text-decoration: none;
+  color: #3f14eb;
+  font-weight: 600;
+  padding: 8px 12px;
+  display: block;
+}
+
+/* Dropdown arrow spacing */
+.navbar li.dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* Dropdown menu styling */
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* below the parent li */
+  left: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  min-width: 180px;
+  display: none; /* Hidden by default */
+  flex-direction: column;
+  z-index: 1001;
+}
+
+/* Dropdown menu list items */
+.dropdown-menu li {
+  list-style: none;
+}
+
+/* Dropdown menu links */
+.dropdown-menu a {
+  padding: 10px 15px;
+  color: #333;
+  font-weight: normal;
+}
+
+/* Show dropdown on hover */
+.navbar li.dropdown:hover > .dropdown-menu {
+  display: flex;
+}
+
+/* Dropdown menu links hover effect */
+.dropdown-menu a:hover {
+  background-color: #3f14eb;
+  color: white;
+}
+
+/* Remove bullet points from navbar */
+.navbar, .dropdown-menu {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--main-color);
+    border-bottom: 3px solid var(--main-color);
+}
+
+
